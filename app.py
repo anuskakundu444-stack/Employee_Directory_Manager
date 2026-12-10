@@ -1,4 +1,6 @@
 import streamlit as st
+import pandas as pd
+import plotly.express as px
 import hashlib
 import secrets
 import time
@@ -12,6 +14,7 @@ import os
 from datetime import datetime, date
 from pathlib import Path
 from io import BytesIO
+from PIL import Image, ImageOps
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4, landscape
@@ -90,12 +93,14 @@ def load_users():
                 if isinstance(user_data, str):
                     users[username] = {
                         "password": user_data,
-                        "role": "Admin"
+                        "role": "Admin",
+                        "active": True
                     }
 
-                # Ensure every account has a role
+                # Ensure every account has a role and status
                 elif isinstance(user_data, dict):
                     user_data.setdefault("role", "Admin")
+                    user_data.setdefault("active", True)
 
             return users
 
@@ -841,7 +846,7 @@ def generate_employee_id_card(emp_id, details, photo_bytes=None):
         pagesize=(card_width, card_height)
     )
 
-    # CARD BACKGROUND
+    # CARD BACKGROUND AND BORDER
 
     pdf.setFillColor(colors.white)
     pdf.roundRect(
@@ -853,14 +858,25 @@ def generate_employee_id_card(emp_id, details, photo_bytes=None):
         stroke=0
     )
 
-    # HEADER
+    pdf.setStrokeColor(colors.HexColor("#CBD5E1"))
+    pdf.setLineWidth(0.8)
+    pdf.roundRect(
+        2, 2,
+        card_width - 4,
+        card_height - 4,
+        10,
+        fill=0,
+        stroke=1
+    )
+
+    # PROFESSIONAL HEADER
 
     pdf.setFillColor(colors.HexColor("#172B4D"))
     pdf.roundRect(
-        2, 108,
-        card_width - 4,
-        43,
-        9,
+        3, 108,
+        card_width - 6,
+        42,
+        8,
         fill=1,
         stroke=0
     )
@@ -868,10 +884,9 @@ def generate_employee_id_card(emp_id, details, photo_bytes=None):
     # ORGSYNC LOGO
 
     if LOGO_PATH.exists():
-
         pdf.drawImage(
             ImageReader(str(LOGO_PATH)),
-            12, 115,
+            12, 114,
             width=30,
             height=30,
             preserveAspectRatio=True,
@@ -879,135 +894,216 @@ def generate_employee_id_card(emp_id, details, photo_bytes=None):
         )
 
     pdf.setFillColor(colors.white)
-    pdf.setFont("Helvetica-Bold", 14)
+    pdf.setFont("Helvetica-Bold", 15)
     pdf.drawString(48, 132, "OrgSync")
 
-    pdf.setFont("Helvetica", 7)
-    pdf.drawString(48, 120, "EMPLOYEE ID CARD")
+    pdf.setFont("Helvetica", 6.5)
+    pdf.drawString(48, 120, "EMPLOYEE IDENTIFICATION CARD")
 
-    # EMPLOYEE QR CODE
+    # QR CODE
 
     qr_buffer = generate_employee_qr(emp_id)
 
     pdf.drawImage(
         ImageReader(qr_buffer),
-        195, 113,
-        width=34,
-        height=34,
+        196, 113,
+        width=33,
+        height=33,
         preserveAspectRatio=True,
         mask="auto"
     )
 
     # EMPLOYEE PHOTO
 
-    if photo_bytes:
+    photo_x = 14
+    photo_y = 32
+    photo_width = 64
+    photo_height = 69
 
+    pdf.setFillColor(colors.HexColor("#EAF0F8"))
+    pdf.roundRect(
+        photo_x, photo_y,
+        photo_width, photo_height,
+        5,
+        fill=1,
+        stroke=0
+    )
+
+    if photo_bytes:
         try:
             pdf.drawImage(
                 ImageReader(BytesIO(photo_bytes)),
-                15, 22,
-                width=68,
-                height=80,
+                photo_x + 2,
+                photo_y + 2,
+                width=photo_width - 4,
+                height=photo_height - 4,
                 preserveAspectRatio=True,
                 anchor="c",
                 mask="auto"
             )
 
         except Exception:
-            pdf.setFillColor(colors.HexColor("#EAF0F8"))
-            pdf.rect(15, 22, 68, 80, fill=1, stroke=0)
-
-            pdf.setFillColor(colors.grey)
-            pdf.setFont("Helvetica", 9)
-            pdf.drawCentredString(49, 60, "PHOTO")
-
+            pdf.setFillColor(colors.HexColor("#64748B"))
+            pdf.setFont("Helvetica", 8)
+            pdf.drawCentredString(
+                photo_x + photo_width / 2,
+                photo_y + photo_height / 2,
+                "PHOTO"
+            )
     else:
-
-        pdf.setFillColor(colors.HexColor("#EAF0F8"))
-        pdf.rect(15, 22, 68, 80, fill=1, stroke=0)
-
-        pdf.setFillColor(colors.grey)
-        pdf.setFont("Helvetica", 9)
-        pdf.drawCentredString(49, 60, "PHOTO")
+        pdf.setFillColor(colors.HexColor("#64748B"))
+        pdf.setFont("Helvetica", 8)
+        pdf.drawCentredString(
+            photo_x + photo_width / 2,
+            photo_y + photo_height / 2,
+            "PHOTO"
+        )
 
     # EMPLOYEE DETAILS
 
-    x = 95
-    y = 96
+    x = 89
+    y = 99
 
-    pdf.setFillColor(colors.HexColor("#172B4D"))
-    pdf.setFont("Helvetica-Bold", 11)
+    professional = details.get("Professional", {})
+
+    if not isinstance(professional, dict):
+        professional = {}
+
+    designation = professional.get(
+        "Job Title", "Not specified"
+    )
+
+    approval = details.get("ID Card Approval", {})
+
+    if not isinstance(approval, dict):
+        approval = {}
+
+    is_approved = approval.get("approved", False)
 
     employee_name = str(
         details.get("Name", "Employee")
-    )[:23]
+    )[:24]
 
-    pdf.drawString(
-        x, y,
-        employee_name
-    )
+    pdf.setFillColor(colors.HexColor("#172B4D"))
+    pdf.setFont("Helvetica-Bold", 9.5)
+    pdf.drawString(x, y, employee_name)
 
-    pdf.setFont("Helvetica", 7.5)
+    pdf.setFillColor(colors.HexColor("#64748B"))
+    pdf.setFont("Helvetica", 5.5)
+    pdf.drawString(x, y - 9, "EMPLOYEE INFORMATION")
+
     pdf.setFillColor(colors.HexColor("#475569"))
+    pdf.setFont("Helvetica", 6.5)
 
-    y -= 17
-
+    y -= 21
     pdf.drawString(
         x, y,
-        f"Employee ID: {emp_id}"
+        f"Employee ID: {str(emp_id)[:22]}"
     )
 
-    y -= 14
-
+    y -= 10
     pdf.drawString(
         x, y,
-        f"Department: {str(details.get('Department', ''))[:20]}"
+        f"Department: {str(details.get('Department', 'Not specified'))[:22]}"
     )
 
-    y -= 14
-
+    y -= 10
     pdf.drawString(
         x, y,
-        f"Gender: {str(details.get('Gender', 'Not specified'))[:20]}"
+        f"Designation: {str(designation)[:22]}"
     )
 
     dates = details.get("Dates", ("", ""))
 
-    joining_date = dates[1] if len(dates) > 1 else "Not specified"
+    try:
+        joining_date = dates[1]
+    except (IndexError, TypeError):
+        joining_date = "Not specified"
 
-    y -= 14
-
+    y -= 10
     pdf.drawString(
         x, y,
-        f"Joining Date: {joining_date}"
+        f"Joining Date: {str(joining_date)[:18]}"
     )
 
-    # FOOTER
+    # HR CHIEF APPROVAL PANEL
 
-    pdf.setFillColor(colors.HexColor("#2563EB"))
+    panel_x = 89
+    panel_y = 12
+    panel_width = 142
+    panel_height = 27
+
+    if is_approved:
+
+        pdf.setFillColor(colors.HexColor("#F0FDF4"))
+        pdf.setStrokeColor(colors.HexColor("#86EFAC"))
+
+    else:
+
+        pdf.setFillColor(colors.HexColor("#FFFBEB"))
+        pdf.setStrokeColor(colors.HexColor("#FCD34D"))
+
     pdf.roundRect(
-        2, 2,
-        card_width - 4,
-        13,
+        panel_x,
+        panel_y,
+        panel_width,
+        panel_height,
         5,
         fill=1,
-        stroke=0
+        stroke=1
     )
 
-    pdf.setFillColor(colors.white)
-    pdf.setFont("Helvetica", 7)
-    pdf.drawCentredString(
-        card_width / 2,
-        6,
-        "Employee Management System"
-    )
+    if is_approved:
+
+        pdf.setFillColor(colors.HexColor("#15803D"))
+        pdf.setFont("Helvetica-Bold", 6.5)
+        pdf.drawString(
+            panel_x + 7,
+            panel_y + 19,
+            "HR APPROVED"
+        )
+
+        pdf.setFillColor(colors.HexColor("#172B4D"))
+        pdf.setFont("Helvetica-Bold", 7)
+        pdf.drawString(
+            panel_x + 7,
+            panel_y + 10,
+            "Dr. Deb Bajaj"
+        )
+
+        pdf.setFillColor(colors.HexColor("#475569"))
+        pdf.setFont("Helvetica", 5.5)
+        pdf.drawString(
+            panel_x + 7,
+            panel_y + 3,
+            f"HR Chief | {str(approval.get('approved_at', ''))[:20]}"
+        )
+
+    else:
+
+        pdf.setFillColor(colors.HexColor("#B45309"))
+        pdf.setFont("Helvetica-Bold", 6.5)
+        pdf.drawString(
+            panel_x + 7,
+            panel_y + 17,
+            "PENDING HR APPROVAL"
+        )
+
+        pdf.setFillColor(colors.HexColor("#64748B"))
+        pdf.setFont("Helvetica", 5.5)
+        pdf.drawString(
+            panel_x + 7,
+            panel_y + 7,
+            "Awaiting HR Chief authorization"
+        )
+
+    # FINISH PDF
 
     pdf.save()
 
     buffer.seek(0)
 
     return buffer
-
 
 def get_employee_photo_path(emp_id):
 
@@ -1279,7 +1375,34 @@ if st.session_state.logged_in:
         
 users = load_users()
 
+# CHECK ACCOUNT STATUS DURING EVERY SESSION RERUN
 
+if st.session_state.logged_in:
+
+    current_username = st.session_state.username
+    current_user = users.get(current_username)
+
+    if (
+        current_user is None
+        or (
+            isinstance(current_user, dict)
+            and not current_user.get("active", True)
+        )
+    ):
+
+        st.session_state.logged_in = False
+        st.session_state.username = ""
+        st.session_state.user_role = ""
+        st.session_state.employee_id = None
+        st.session_state.last_activity = 0
+
+        st.session_state.auth_message = (
+            "Your account is deactivated or unavailable. "
+            "Please contact an administrator."
+        )
+
+        st.rerun()
+        
 if not st.session_state.logged_in:
 
     st.markdown(
@@ -1438,6 +1561,10 @@ if not st.session_state.logged_in:
             if (
                 captcha_input.strip().upper() == st.session_state.captcha
                 and username in users
+                and (
+                    not isinstance(users[username], dict)
+                    or users[username].get("active", True)
+                )
                 and verify_password(
                     password,
                     users[username]["password"]
@@ -1446,7 +1573,6 @@ if not st.session_state.logged_in:
                 )
             ):
 
-                
                 st.session_state.logged_in = True
                 st.session_state.username = username
 
@@ -2138,19 +2264,21 @@ st.markdown(
 # DASHBOARD
 # ==========================================
 
+
+# ==========================================
+# DASHBOARD
+# ==========================================
+
 if menu == "🏠 Dashboard":
 
     user_role = st.session_state.get("user_role", "User")
     username = st.session_state.get("username", "User")
 
     if user_role == "Employee":
-
         employee_id = st.session_state.get("employee_id")
         employee = employee_directory.get(employee_id, {})
         display_name = employee.get("Name", username)
-
     else:
-
         display_name = username
 
     st.markdown(
@@ -2164,8 +2292,6 @@ if menu == "🏠 Dashboard":
         """,
         unsafe_allow_html=True
     )
-
-    st.divider()
 
     st.markdown(
         '<div class="main-title">Welcome to OrgSync</div>',
@@ -2181,6 +2307,8 @@ if menu == "🏠 Dashboard":
 
     st.divider()
 
+    # DASHBOARD METRICS
+
     total = len(employee_directory)
 
     department_names = set(
@@ -2189,38 +2317,21 @@ if menu == "🏠 Dashboard":
     )
 
     total_salary = sum(
-    get_latest_salary(emp_id)
-    for emp_id in employee_directory
+        get_latest_salary(emp_id)
+        for emp_id in employee_directory
     )
-
-    # Dashboard Metrics
 
     col1, col2, col3 = st.columns(3)
 
-    with col1:
-        st.metric(
-            label="👥 Total Employees",
-            value=total,
-            help="Total registered employees"
-        )
+    col1.metric("👥 Total Employees", total)
 
-    with col2:
-        st.metric(
-            label="🏢 Departments",
-            value=len(department_names),
-            help="Number of unique departments"
-        )
+    col2.metric("🏢 Departments", len(department_names))
 
-    with col3:
-        st.metric(
-            label="💰 Total Salary",
-            value=f"₹{total_salary:,.2f}",
-            help="Combined salary of all employees"
-        )
+    col3.metric("💰 Total Salary", f"₹{total_salary:,.2f}")
 
     st.divider()
 
-    # Recent Employee Records
+    # RECENT EMPLOYEE RECORDS
 
     st.markdown(
         '<div class="section-title">📋 Recent Employee Records</div>',
@@ -2233,14 +2344,16 @@ if menu == "🏠 Dashboard":
 
         for emp_id, details in employee_directory.items():
 
+            dates = details.get("Dates", ("", ""))
+
             records.append({
                 "Employee ID": emp_id,
-                "Name": details["Name"],
-                "Department": details["Department"],
+                "Name": details.get("Name", ""),
+                "Department": details.get("Department", ""),
                 "Gender": details.get("Gender", "Not specified"),
-                "Salary": f"₹{details['Salary']:,.2f}",
-                "Date of Birth": details["Dates"][0],
-                "Joining Date": details["Dates"][1]
+                "Salary": f"₹{details.get('Salary', 0):,.2f}",
+                "Date of Birth": dates[0] if len(dates) > 0 else "",
+                "Joining Date": dates[1] if len(dates) > 1 else ""
             })
 
         st.dataframe(
@@ -2250,49 +2363,54 @@ if menu == "🏠 Dashboard":
         )
 
     else:
-        st.info("No employee records available yet. Add your first employee to get started.")
+        st.info("No employee records available yet.")
 
     st.divider()
 
-    # Department Overview
+    # DEPARTMENT OVERVIEW
 
     st.markdown(
         '<div class="section-title">📊 Department Overview</div>',
         unsafe_allow_html=True
     )
 
-    if department_names:
+    if employee_directory:
 
         department_counts = {}
 
         for emp in employee_directory.values():
 
-            dept = emp["Department"]
+            dept = emp.get("Department", "Not specified")
 
             department_counts[dept] = (
                 department_counts.get(dept, 0) + 1
             )
 
-        st.bar_chart(
-            department_counts,
-            color=accent
+        department_df = pd.DataFrame(
+            list(department_counts.items()),
+            columns=["Department", "Employees"]
         )
 
-    else:
-        st.info("Department statistics will appear here once employees are added.")
+        fig = px.pie(
+            department_df,
+            names="Department",
+            values="Employees",
+            hole=0.45,
+            title="Employee Distribution by Department"
+        )
 
-    st.divider()
+        st.plotly_chart(fig, use_container_width=True)
 
-    # Salary Overview
+        st.divider()
 
-    st.markdown(
-        '<div class="section-title">'
-        '💼 Salary Overview by Department'
-        '</div>',
-        unsafe_allow_html=True
-    )
+        # SALARY OVERVIEW
 
-    if employee_directory:
+        st.markdown(
+            '<div class="section-title">'
+            '💼 Salary Overview by Department'
+            '</div>',
+            unsafe_allow_html=True
+        )
 
         salary_by_department = {}
 
@@ -2307,16 +2425,32 @@ if menu == "🏠 Dashboard":
                 + latest_salary
             )
 
-        st.bar_chart(
-            salary_by_department,
-            color="#16a34a"
+        salary_df = pd.DataFrame(
+            list(salary_by_department.items()),
+            columns=["Department", "Total Salary"]
         )
 
+        fig = px.bar(
+            salary_df,
+            x="Total Salary",
+            y="Department",
+            orientation="h",
+            color="Department",
+            title="Monthly Salary by Department",
+            text_auto=".2s"
+        )
+
+        fig.update_layout(
+            xaxis_title="Total Salary (₹)",
+            yaxis_title="Department"
+        )
+
+        st.plotly_chart(fig, use_container_width=True)
+
     else:
-        st.info("Salary statistics will appear here once employees are added.")
+        st.info("Add employees to view department and salary statistics.")
 
-
-
+    st.divider()
 
 elif menu == "👤 My Profile":
 
@@ -2341,17 +2475,6 @@ elif menu == "👤 My Profile":
             """,
             unsafe_allow_html=True
         )
-
-        # Display Employee Photograph
-        photo_path = employee.get("Photo", "")
-
-        if photo_path and Path(photo_path).is_file():
-            st.image(
-                photo_path,
-                width=180
-            )
-        else:
-            st.warning("Employee photograph not found.")
             
         st.markdown(
             '<div class="main-title">👤 My Profile</div>',
@@ -2413,7 +2536,19 @@ elif menu == "👤 My Profile":
                     st.write(f"**{label}:** {value}")
 
         display_employee_details(employee)
+        st.divider()
 
+        st.subheader("📸 Employee Photograph")
+
+        photo_bytes = load_employee_photo(employee_id)
+
+        if photo_bytes:
+            st.image(
+                photo_bytes,
+                width=200
+            )
+        else:
+            st.info("No employee photograph uploaded.")
 
 # ==========================================
 # ADD EMPLOYEE
@@ -2943,7 +3078,11 @@ elif menu == "📋 Employee Directory":
 
                         with cols[j]:
 
-                            with st.container(border=True):
+                            with st.container(
+                                height=720,
+                                border=True,
+                                key=f"employee_card_{emp_id}"
+                            ):
 
                                 st.markdown("##### 👤 EMPLOYEE PROFILE")
 
@@ -2953,10 +3092,19 @@ elif menu == "📋 Employee Directory":
 
                                 if employee_photo:
 
+                                    photo_image = Image.open(
+                                        BytesIO(employee_photo)
+                                    ).convert("RGB")
+
+                                    # Make every employee photo the same dimensions
+                                    photo_image = ImageOps.fit(
+                                        photo_image,
+                                        (260, 300)
+                                    )
+
                                     st.image(
-                                        employee_photo,
-                                        width=130,
-                                        caption="Employee Photograph"
+                                        photo_image,
+                                        width=130
                                     )
 
                                 else:
@@ -3758,7 +3906,84 @@ elif menu == "🪪 Employee ID Cards":
         )
 
         details = employee_directory[selected_employee]
+        # HR CHIEF APPROVAL
 
+        st.subheader("✍️ HR Chief Approval")
+
+        approval_record = details.get(
+            "ID Card Approval", {}
+        )
+
+        current_role = st.session_state.get(
+            "user_role", "Employee"
+        )
+
+        if current_role in ["Admin", "HR"]:
+
+            if not approval_record.get("approved", False):
+
+                if st.button(
+                    "✅ Approve ID Card",
+                    key=f"approve_id_card_{selected_employee}",
+                    use_container_width=True
+                ):
+
+                    approval_record = {
+                        "approved": True,
+                        "hr_chief": "Dr. Deb Bajaj",
+                        "approved_by": st.session_state.get(
+                            "username", "Unknown"
+                        ),
+                        "approved_at": datetime.now().strftime(
+                            "%d-%m-%Y %I:%M %p"
+                        )
+                    }
+
+                    details["ID Card Approval"] = approval_record
+
+                    save_employees()
+
+                    log_activity(
+                        st.session_state.get("username", "Unknown"),
+                        "Employee ID Card Approved",
+                        f"ID Card approved for {selected_employee}"
+                    )
+
+                    st.success(
+                        "Employee ID Card approved successfully!"
+                    )
+
+                    st.rerun()
+
+            else:
+
+                st.success(
+                    "Approved by HR Chief: Dr. Deb Bajaj"
+                )
+
+                st.caption(
+                    f"Approval date: "
+                    f"{approval_record.get('approved_at', '')}"
+                )
+
+        else:
+
+            if approval_record.get("approved", False):
+
+                st.success(
+                    "Approved by HR Chief: Dr. Deb Bajaj"
+                )
+
+                st.caption(
+                    f"Approval date: "
+                    f"{approval_record.get('approved_at', '')}"
+                )
+
+            else:
+
+                st.warning(
+                    "This ID Card is awaiting HR approval."
+                )
         st.divider()
 
         st.subheader("📸 Upload Employee Photograph")
@@ -3812,7 +4037,11 @@ elif menu == "🪪 Employee ID Cards":
             st.write("**Name:**", details.get("Name", ""))
             st.write("**Employee ID:**", selected_employee)
             st.write("**Department:**", details.get("Department", ""))
+            designation = details.get(
+                "Professional", {}
+            ).get("Job Title", "Not specified")
 
+            st.write("**Designation:**", designation)
         with col2:
 
             st.write(
@@ -3858,7 +4087,15 @@ elif menu == "🪪 Employee ID Cards":
 
                 **Department:** {details.get('Department', '')}
 
+                **Designation:** {designation}
+
                 **Gender:** {details.get('Gender', 'Not specified')}
+
+                **HR Chief Approval:** {
+                    'Approved by Dr. Deb Bajaj'
+                    if details.get('ID Card Approval', {}).get('approved', False)
+                    else 'Pending Approval'
+                }
                 """
             )
 
@@ -6667,6 +6904,7 @@ elif menu == "💾 Backup & Restore":
 elif menu == "📈 Analytics Dashboard":
 
     import pandas as pd
+    import plotly.express as px
 
     st.markdown(
         '<div class="main-title">📈 Analytics Dashboard</div>',
@@ -6705,12 +6943,28 @@ elif menu == "📈 Analytics Dashboard":
 
     col1, col2, col3, col4 = st.columns(4)
 
-    col1.metric("Total Employees", total_employees)
-    col2.metric("Departments", total_departments)
-    col3.metric("Total Monthly Salary", f"₹{total_salary:,.2f}")
-    col4.metric("Pending Leaves", pending_leaves)
+    col1.metric(
+        "👥 Total Employees",
+        total_employees,
+        help="Total registered employees"
+    )
 
+    col2.metric(
+        "🏢 Departments",
+        total_departments
+    )
+
+    col3.metric(
+        "💰 Monthly Salary",
+        f"₹{total_salary:,.2f}"
+    )
+
+    col4.metric(
+        "📝 Pending Leaves",
+        pending_leaves
+    )
     st.divider()
+
 
     # ======================================
     # EMPLOYEE DISTRIBUTION
@@ -6720,57 +6974,67 @@ elif menu == "📈 Analytics Dashboard":
 
     col1, col2 = st.columns(2)
 
-    with col1:
+    department_counts = {}
 
+    for emp in employee_directory.values():
+        department = emp.get("Department", "Not specified")
+        department_counts[department] = (
+            department_counts.get(department, 0) + 1
+        )
+
+    gender_counts = {}
+
+    for emp in employee_directory.values():
+        gender = emp.get("Gender", "Not specified")
+        gender_counts[gender] = (
+            gender_counts.get(gender, 0) + 1
+        )
+
+    with col1:
         st.markdown("**Employees by Department**")
 
-        department_counts = {}
-
-        for emp in employee_directory.values():
-
-            department = emp.get("Department", "Not specified")
-
-            department_counts[department] = (
-                department_counts.get(department, 0) + 1
-            )
-
         if department_counts:
-
             department_df = pd.DataFrame(
-                {"Employees": department_counts}
+                list(department_counts.items()),
+                columns=["Department", "Employees"]
             )
 
-            st.bar_chart(department_df)
+            fig = px.pie(
+                department_df,
+                names="Department",
+                values="Employees",
+                title="Department-wise Employee Distribution",
+                hole=0.45
+            )
 
+            st.plotly_chart(fig, use_container_width=True)
         else:
             st.info("No department data available.")
 
     with col2:
-
         st.markdown("**Employees by Gender**")
 
-        gender_counts = {}
-
-        for emp in employee_directory.values():
-
-            gender = emp.get("Gender", "Not specified")
-
-            gender_counts[gender] = (
-                gender_counts.get(gender, 0) + 1
-            )
-
         if gender_counts:
-
             gender_df = pd.DataFrame(
-                {"Employees": gender_counts}
+                list(gender_counts.items()),
+                columns=["Gender", "Employees"]
             )
 
-            st.bar_chart(gender_df)
+            fig = px.pie(
+                gender_df,
+                names="Gender",
+                values="Employees",
+                title="Employee Gender Distribution",
+                hole=0.4
+            )
 
+            st.plotly_chart(fig, use_container_width=True)
         else:
             st.info("No gender data available.")
 
+
     st.divider()
+
 
     # ======================================
     # SALARY ANALYTICS
@@ -6792,10 +7056,25 @@ elif menu == "📈 Analytics Dashboard":
     if salary_department:
 
         salary_df = pd.DataFrame(
-            {"Total Salary (₹)": salary_department}
+            list(salary_department.items()),
+            columns=["Department", "Total Salary"]
         )
 
-        st.bar_chart(salary_df)
+        fig = px.bar(
+            salary_df,
+            x="Department",
+            y="Total Salary",
+            color="Department",
+            title="Department-wise Monthly Salary",
+            text_auto=".2s"
+        )
+
+        fig.update_layout(
+            yaxis_title="Salary (₹)",
+            xaxis_title="Department"
+        )
+
+        st.plotly_chart(fig, use_container_width=True)
 
     else:
         st.info("No salary information available.")
@@ -6915,11 +7194,26 @@ elif menu == "📈 Analytics Dashboard":
             {"New Employees": joining_counts}
         ).sort_index()
 
-        st.bar_chart(joining_df)
+        joining_df = joining_df.reset_index()
+        joining_df.columns = ["Month", "New Employees"]
+
+        fig = px.line(
+            joining_df,
+            x="Month",
+            y="New Employees",
+            markers=True,
+            title="Monthly Employee Joining Trends"
+        )
+
+        fig.update_layout(
+            xaxis_title="Month",
+            yaxis_title="Number of Employees"
+        )
+
+        st.plotly_chart(fig, use_container_width=True)
 
     else:
         st.info("No employee joining date information available.")
-
 
 
 # ==========================================
@@ -7309,7 +7603,8 @@ elif menu == "👥 Admin Account Management":
 
                     all_users[username_to_add] = {
                         "password": hash_password(new_admin_password),
-                        "role": "Admin"
+                        "role": "Admin",
+                        "active": True
                     }
 
                     save_users(all_users)
@@ -7591,7 +7886,8 @@ elif menu == "👥 User Management":
                     users[username_to_add] = {
                         "password": hash_password(new_password),
                         "role": new_role,
-                        "employee_id": employee_id
+                        "employee_id": employee_id,
+                        "active": True
                     }
 
                     save_users(users)
@@ -7627,6 +7923,14 @@ elif menu == "👥 User Management":
                         details.get("employee_id") or "Not Linked"
                         if isinstance(details, dict)
                         else "Not Linked"
+                    ),
+                    "Account Status": (
+                        "Active"
+                        if (
+                            not isinstance(details, dict)
+                            or details.get("active", True)
+                        )
+                        else "Deactivated"
                     )
                 }
                 for username, details in users.items()
@@ -7640,53 +7944,173 @@ elif menu == "👥 User Management":
 
             st.divider()
 
-            st.subheader("🔗 Link Admin Account to Employee")
 
-            admin_users = [
+            # ACCOUNT ACTIVATION / DEACTIVATION
+
+            st.subheader("🔐 Manage Account Status")
+
+            selected_account = st.selectbox(
+                "Select Account",
+                list(users.keys()),
+                key="account_status_selection"
+            )
+
+            selected_details = users[selected_account]
+
+            is_active = (
+                selected_details.get("active", True)
+                if isinstance(selected_details, dict)
+                else True
+            )
+
+            st.write(
+                f"Current Status: {'🟢 Active' if is_active else '🔴 Deactivated'}"
+            )
+
+            if selected_account == st.session_state.get("username"):
+                st.warning("You cannot deactivate your own account.")
+
+            elif is_active:
+
+                if st.button(
+                    "🔴 Deactivate Account",
+                    use_container_width=True,
+                    key="deactivate_selected_account"
+                ):
+
+                    latest_users = load_users()
+
+                    target_details = latest_users[selected_account]
+
+                    if isinstance(target_details, str):
+                        target_details = {
+                            "password": target_details,
+                            "role": "Admin",
+                            "active": True
+                        }
+                        latest_users[selected_account] = target_details
+
+                    active_admins = [
+                        username
+                        for username, details in latest_users.items()
+                        if isinstance(details, dict)
+                        and details.get("role", "Admin") == "Admin"
+                        and details.get("active", True)
+                    ]
+
+                    if (
+                        target_details.get("role", "Admin") == "Admin"
+                        and len(active_admins) <= 1
+                    ):
+                        st.error("The last active Admin account cannot be deactivated.")
+
+                    else:
+                        target_details["active"] = False
+                        save_users(latest_users)
+
+                        log_activity(
+                            st.session_state.get("username", "Admin"),
+                            "Account Deactivated",
+                            f"Deactivated account: {selected_account}"
+                        )
+
+                        st.success("Account deactivated successfully!")
+                        st.rerun()
+
+            else:
+
+                if st.button(
+                    "🟢 Activate Account",
+                    use_container_width=True,
+                    key="activate_selected_account"
+                ):
+
+                    latest_users = load_users()
+
+                    if isinstance(latest_users[selected_account], str):
+                        latest_users[selected_account] = {
+                            "password": latest_users[selected_account],
+                            "role": "Admin",
+                            "active": True
+                        }
+                    else:
+                        latest_users[selected_account]["active"] = True
+
+                    save_users(latest_users)
+
+                    log_activity(
+                        st.session_state.get("username", "Admin"),
+                        "Account Activated",
+                        f"Activated account: {selected_account}"
+                    )
+
+                    st.success("Account activated successfully!")
+                    st.rerun()
+
+            st.divider()
+
+            # LINK ALL USER ACCOUNTS TO EMPLOYEES
+
+            st.subheader("🔗 Link User Accounts to Employees")
+
+            unlinked_users = [
                 username
                 for username, details in users.items()
                 if isinstance(details, dict)
-                and details.get("role") == "Admin"
-                and not details.get("employee_id")
+                and (
+                    not details.get("employee_id")
+                    or details.get("employee_id") not in employee_directory
+                )
             ]
 
-            if admin_users:
+            linked_employee_ids = [
+                details.get("employee_id")
+                for details in users.values()
+                if isinstance(details, dict)
+                and details.get("employee_id")
+                and details.get("employee_id") in employee_directory
+            ]
 
-                selected_admin = st.selectbox(
-                    "Select Admin Account",
-                    admin_users,
-                    key="admin_link_selection"
+            available_employee_ids = [
+                emp_id
+                for emp_id in employee_directory
+                if emp_id not in linked_employee_ids
+            ]
+
+            if unlinked_users and available_employee_ids:
+
+                selected_user = st.selectbox(
+                    "Select User Account",
+                    unlinked_users,
+                    key="all_user_link_selection"
                 )
 
-                linked_employee_ids = [
-                    details.get("employee_id")
-                    for username, details in users.items()
-                    if isinstance(details, dict)
-                    and details.get("employee_id")
-                ]
+                selected_employee_id = st.selectbox(
+                    "Select Employee Record",
+                    available_employee_ids,
+                    key="all_employee_link_selection"
+                )
 
-                available_employee_ids = [
-                    emp_id
-                    for emp_id in employee_directory
-                    if emp_id not in linked_employee_ids
-                ]
+                if st.button(
+                    "🔗 Link Account",
+                    use_container_width=True,
+                    key="link_any_user_account"
+                ):
 
-                if available_employee_ids:
+                    latest_users = load_users()
 
-                    selected_employee_id = st.selectbox(
-                        "Select Employee ID",
-                        available_employee_ids,
-                        key="admin_employee_link"
-                    )
-
-                    if st.button(
-                        "🔗 Link Admin Account",
-                        use_container_width=True
+                    if (
+                        selected_user in latest_users
+                        and selected_employee_id in employee_directory
+                        and not any(
+                            isinstance(details, dict)
+                            and details.get("employee_id") == selected_employee_id
+                            for username, details in latest_users.items()
+                            if username != selected_user
+                        )
                     ):
 
-                        latest_users = load_users()
-
-                        latest_users[selected_admin]["employee_id"] = (
+                        latest_users[selected_user]["employee_id"] = (
                             selected_employee_id
                         )
 
@@ -7694,27 +8118,36 @@ elif menu == "👥 User Management":
 
                         log_activity(
                             st.session_state.username,
-                            "Admin Account Linked",
-                            f"Linked {selected_admin} with "
+                            "User Account Linked",
+                            f"Linked {selected_user} with "
                             f"{selected_employee_id}"
                         )
 
                         st.success(
-                            "Admin account linked successfully!"
+                            "User account linked successfully!"
                         )
 
                         st.rerun()
 
-                else:
-                    st.warning(
-                        "No unlinked employee records are available."
-                    )
+                    else:
+
+                        st.error(
+                            "Account or employee record is no longer available. "
+                            "Please refresh and try again."
+                        )
+
+            elif not unlinked_users:
+
+                st.success(
+                    "All user accounts are linked to employee records."
+                )
 
             else:
-                st.info(
-                    "All Admin accounts are already linked "
-                    "or no Admin accounts are available."
+
+                st.warning(
+                    "No unlinked employee records are available."
                 )
+
 
             st.divider()
 

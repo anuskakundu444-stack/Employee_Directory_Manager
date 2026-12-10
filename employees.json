@@ -35,6 +35,12 @@
             "Name": "Udayan Kundu",
             "Relationship": "Father",
             "Phone": "9732537565"
+        },
+        "ID Card Approval": {
+            "approved": true,
+            "hr_chief": "Dr. Deb Bajaj",
+            "approved_by": "Anuska Kundu",
+            "approved_at": "10-12-2026 10:51 PM"
         }
     },
     "EMP102": {
@@ -73,6 +79,44 @@
             "Name": "Udayan Kundu",
             "Relationship": "Father",
             "Phone": "9732537565"
+        }
+    },
+    "EMP103": {
+        "Name": "Dr. Deb Bajaj",
+        "Photo": "D:\\Employee_Directory_Manager\\employee_photos\\EMP103.jpg",
+        "Department": "HR",
+        "Gender": "Male",
+        "Salary": 90000.0,
+        "Dates": [
+            "20-01-1995",
+            "16-10-2025"
+        ],
+        "Contact": {
+            "Email": "deb31@gmail.com",
+            "Phone": "8250715546"
+        },
+        "Address": {
+            "Street": "Mukunda Pally",
+            "City": "Arambagh",
+            "State": "West Bengal",
+            "PIN Code": "712601"
+        },
+        "Professional": {
+            "Job Title": "HR Chief",
+            "Employment Status": "Active"
+        },
+        "Education": {
+            "Qualification": "MD",
+            "Institution": "AIIMS-Delhi"
+        },
+        "Skills": {
+            "Technical": "Microsoft Office",
+            "Professional": "Communication, Teamwork"
+        },
+        "Emergency Contact": {
+            "Name": "Anuska Kundu",
+            "Relationship": "Friend",
+            "Phone": "9641106831"
         }
     }
 }

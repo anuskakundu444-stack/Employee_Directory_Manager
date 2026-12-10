@@ -6,3 +6,4 @@ numpy
 reportlab
 pandas
 openpyxl
+plotly

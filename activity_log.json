@@ -580,5 +580,125 @@
         "Action": "Admin Account Linked",
         "Details": "Linked Ankan Kundu with EMP102",
         "Timestamp": "10-12-2026 07:56:08 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 08:35:46 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 08:39:08 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 08:57:33 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 09:08:13 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 09:16:48 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 09:20:29 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 09:27:41 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 09:31:19 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 10:10:31 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 10:34:07 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 10:51:06 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Employee ID Card Approved",
+        "Details": "ID Card approved for EMP101",
+        "Timestamp": "10-12-2026 10:51:33 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 10:54:28 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 11:05:40 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Employee Photo Updated",
+        "Details": "Photograph uploaded for Dr. Deb Bajaj (EMP103)",
+        "Timestamp": "10-12-2026 11:24:13 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Employee Added",
+        "Details": "Added employee: Dr. Deb Bajaj (EMP103)",
+        "Timestamp": "10-12-2026 11:24:13 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "User Account Created",
+        "Details": "Created HR account: Deb Bajaj",
+        "Timestamp": "10-12-2026 11:26:37 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 11:31:34 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "User Account Linked",
+        "Details": "Linked Deb Bajaj with EMP103",
+        "Timestamp": "10-12-2026 11:32:30 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 11:45:20 PM"
     }
 ]

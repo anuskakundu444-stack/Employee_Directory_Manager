@@ -1,0 +1,78 @@
+{
+    "EMP101": {
+        "Name": "Anuska Kundu",
+        "Photo": "D:\\Employee_Directory_Manager\\employee_photos\\EMP101.jpg",
+        "Department": "Executive Management",
+        "Gender": "Female",
+        "Salary": 100000.0,
+        "Dates": [
+            "01-01-2000",
+            "10-12-2026"
+        ],
+        "Contact": {
+            "Email": "anuskakundu444@gmail.com",
+            "Phone": "9641106831"
+        },
+        "Address": {
+            "Street": "Teghari",
+            "City": "Arambagh",
+            "State": "West Bengal",
+            "PIN Code": "712601"
+        },
+        "Professional": {
+            "Job Title": "Managing Director",
+            "Employment Status": "Active"
+        },
+        "Education": {
+            "Qualification": "MBA",
+            "Institution": "IIM Calcutta"
+        },
+        "Skills": {
+            "Technical": "Excel, Word, Powerpoint, Office, Python",
+            "Professional": "Communication, Teamwork, Management"
+        },
+        "Emergency Contact": {
+            "Name": "Udayan Kundu",
+            "Relationship": "Father",
+            "Phone": "9732537565"
+        }
+    },
+    "EMP102": {
+        "Name": "Ankan Kundu",
+        "Photo": "D:\\Employee_Directory_Manager\\employee_photos\\EMP102.jpg",
+        "Department": "HR",
+        "Gender": "Male",
+        "Salary": 85000.0,
+        "Dates": [
+            "13-01-2000",
+            "01-12-2026"
+        ],
+        "Contact": {
+            "Email": "ankankundu123@gmail.com",
+            "Phone": "9734987610"
+        },
+        "Address": {
+            "Street": "Teghari",
+            "City": "Arambagh",
+            "State": "West Bengal",
+            "PIN Code": "712601"
+        },
+        "Professional": {
+            "Job Title": "Senior Manager",
+            "Employment Status": "Active"
+        },
+        "Education": {
+            "Qualification": "MBA",
+            "Institution": "IIM Bombay"
+        },
+        "Skills": {
+            "Technical": "Excel, Word, Office",
+            "Professional": "Communication, Teamwork, Connectivity"
+        },
+        "Emergency Contact": {
+            "Name": "Udayan Kundu",
+            "Relationship": "Father",
+            "Phone": "9732537565"
+        }
+    }
+}

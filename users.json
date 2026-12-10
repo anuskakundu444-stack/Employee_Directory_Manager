@@ -1,0 +1,12 @@
+{
+    "Anuska Kundu": {
+        "password": "0673c20020f55d65059f4a27c298c06c$2f94914519aac50fad23f1138ff392c3a592bc49773300738d41fc8e0a648227",
+        "role": "Admin",
+        "employee_id": "EMP101"
+    },
+    "Ankan Kundu": {
+        "password": "e77efb0406a5d4b4deacf99ed7894ca0$a17bb89b085b3b5994604f42d905af7224d1834fbfc7bffda166698d9d3d95b9",
+        "role": "Admin",
+        "employee_id": "EMP102"
+    }
+}

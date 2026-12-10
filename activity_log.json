@@ -1,0 +1,584 @@
+[
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "23-11-2026 12:35:27 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "23-11-2026 12:59:47 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "23-11-2026 01:09:23 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "23-11-2026 01:57:53 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Employee ID Card Generated",
+        "Details": "Generated ID card for Ram (EMP101)",
+        "Timestamp": "23-11-2026 01:59:51 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "23-11-2026 03:03:28 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "23-11-2026 03:20:57 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "23-11-2026 03:23:56 AM"
+    },
+    {
+        "Username": "Unknown",
+        "Action": "Failed Login Attempt",
+        "Details": "Failed login attempt 1 of 5",
+        "Timestamp": "23-11-2026 03:30:53 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "23-11-2026 03:31:12 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "23-11-2026 10:54:32 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "08-12-2026 08:44:09 PM"
+    },
+    {
+        "Username": "Unknown",
+        "Action": "Failed Login Attempt",
+        "Details": "Failed login attempt 1 of 5",
+        "Timestamp": "08-12-2026 09:15:43 PM"
+    },
+    {
+        "Username": "Unknown",
+        "Action": "Failed Login Attempt",
+        "Details": "Failed login attempt 2 of 5",
+        "Timestamp": "08-12-2026 09:15:59 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "08-12-2026 09:17:11 PM"
+    },
+    {
+        "Username": "Unknown",
+        "Action": "Failed Login Attempt",
+        "Details": "Failed login attempt 1 of 5",
+        "Timestamp": "08-12-2026 09:29:41 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "08-12-2026 09:30:58 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "08-12-2026 09:37:59 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Department Added",
+        "Details": "New department created: Tech",
+        "Timestamp": "08-12-2026 09:39:59 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Employee Photo Updated",
+        "Details": "Photograph uploaded for Anuska (EMP103)",
+        "Timestamp": "08-12-2026 09:45:58 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Employee Added",
+        "Details": "Added employee: Anuska (EMP103)",
+        "Timestamp": "08-12-2026 09:45:58 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "09-12-2026 12:01:44 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "09-12-2026 12:08:16 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "User Account Created",
+        "Details": "Created HR account: Arun Arora",
+        "Timestamp": "09-12-2026 12:11:08 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "User Account Created",
+        "Details": "Created Manager account: Oshmi Sen",
+        "Timestamp": "09-12-2026 12:12:01 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "User Account Created",
+        "Details": "Created Employee account: Ayush Bajaj",
+        "Timestamp": "09-12-2026 12:12:36 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Logout",
+        "Details": "Administrator logged out",
+        "Timestamp": "09-12-2026 12:13:08 AM"
+    },
+    {
+        "Username": "Arun Arora",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "09-12-2026 12:13:44 AM"
+    },
+    {
+        "Username": "Arun Arora",
+        "Action": "Logout",
+        "Details": "Administrator logged out",
+        "Timestamp": "09-12-2026 12:15:08 AM"
+    },
+    {
+        "Username": "Oshmi Sen",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "09-12-2026 12:15:35 AM"
+    },
+    {
+        "Username": "Oshmi Sen",
+        "Action": "Logout",
+        "Details": "Administrator logged out",
+        "Timestamp": "09-12-2026 12:16:20 AM"
+    },
+    {
+        "Username": "Ayush Malhotra",
+        "Action": "Failed Login Attempt",
+        "Details": "Failed login attempt 1 of 5",
+        "Timestamp": "09-12-2026 12:16:44 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "09-12-2026 12:17:20 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Logout",
+        "Details": "Administrator logged out",
+        "Timestamp": "09-12-2026 12:17:44 AM"
+    },
+    {
+        "Username": "Ayush Bajaj",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "09-12-2026 12:18:21 AM"
+    },
+    {
+        "Username": "Ayush Bajaj",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "09-12-2026 12:37:28 AM"
+    },
+    {
+        "Username": "Ayush Bajaj",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "09-12-2026 12:38:11 AM"
+    },
+    {
+        "Username": "Ayush Bajaj",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "09-12-2026 12:41:51 AM"
+    },
+    {
+        "Username": "Unknown",
+        "Action": "Failed Login Attempt",
+        "Details": "Failed login attempt 1 of 5",
+        "Timestamp": "09-12-2026 12:45:58 AM"
+    },
+    {
+        "Username": "Ayush Bajaj",
+        "Action": "Failed Login Attempt",
+        "Details": "Failed login attempt 2 of 5",
+        "Timestamp": "09-12-2026 12:46:13 AM"
+    },
+    {
+        "Username": "Ayush Bajaj",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "09-12-2026 12:46:24 AM"
+    },
+    {
+        "Username": "Ayush Bajaj",
+        "Action": "Logout",
+        "Details": "Administrator logged out",
+        "Timestamp": "09-12-2026 12:47:59 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "09-12-2026 12:48:21 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Employee Photo Updated",
+        "Details": "Photograph updated for Ankan Kundu (EMP101)",
+        "Timestamp": "09-12-2026 12:57:02 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "User Account Created",
+        "Details": "Created Employee account: Ankan Kundu",
+        "Timestamp": "09-12-2026 12:58:31 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Logout",
+        "Details": "Administrator logged out",
+        "Timestamp": "09-12-2026 12:58:44 AM"
+    },
+    {
+        "Username": "Ankan Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "09-12-2026 12:59:05 AM"
+    },
+    {
+        "Username": "Ankan Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "09-12-2026 01:00:03 AM"
+    },
+    {
+        "Username": "Ankan Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "09-12-2026 01:03:31 AM"
+    },
+    {
+        "Username": "Ankan Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "09-12-2026 01:15:26 AM"
+    },
+    {
+        "Username": "Ankan Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "09-12-2026 01:18:22 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "09-12-2026 01:21:29 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "User Account Created",
+        "Details": "Created Employee account: Siya",
+        "Timestamp": "09-12-2026 01:22:12 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Logout",
+        "Details": "Administrator logged out",
+        "Timestamp": "09-12-2026 01:22:36 AM"
+    },
+    {
+        "Username": "Siya",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "09-12-2026 01:22:55 AM"
+    },
+    {
+        "Username": "Siya",
+        "Action": "Logout",
+        "Details": "Administrator logged out",
+        "Timestamp": "09-12-2026 01:23:22 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "09-12-2026 01:23:42 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Employee Photo Updated",
+        "Details": "Photograph updated for Ankan Kundu (EMP101)",
+        "Timestamp": "09-12-2026 01:25:07 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Logout",
+        "Details": "Administrator logged out",
+        "Timestamp": "09-12-2026 01:25:28 AM"
+    },
+    {
+        "Username": "Ankan Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "09-12-2026 01:25:53 AM"
+    },
+    {
+        "Username": "Ankan Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "09-12-2026 01:26:28 AM"
+    },
+    {
+        "Username": "Ankan Kundu",
+        "Action": "Logout",
+        "Details": "Administrator logged out",
+        "Timestamp": "09-12-2026 01:27:46 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 04:52:31 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 05:16:38 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 05:22:59 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Employee Deleted",
+        "Details": "Deleted employee: Ankan Kundu (EMP101)",
+        "Timestamp": "10-12-2026 05:24:17 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Employee Deleted",
+        "Details": "Deleted employee: Siya (EMP102)",
+        "Timestamp": "10-12-2026 05:24:21 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Employee Deleted",
+        "Details": "Deleted employee: Anuska (EMP103)",
+        "Timestamp": "10-12-2026 05:24:25 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 05:34:58 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "User Account Deleted",
+        "Details": "Deleted unlinked account: Arun Arora",
+        "Timestamp": "10-12-2026 05:35:56 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "User Account Deleted",
+        "Details": "Deleted unlinked account: Oshmi Sen",
+        "Timestamp": "10-12-2026 05:36:01 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "User Account Deleted",
+        "Details": "Deleted unlinked account: Ayush Bajaj",
+        "Timestamp": "10-12-2026 05:36:07 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 06:05:11 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "User Account Deleted",
+        "Details": "Deleted unlinked account: Ankan Kundu",
+        "Timestamp": "10-12-2026 06:05:35 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "User Account Deleted",
+        "Details": "Deleted unlinked account: Siya",
+        "Timestamp": "10-12-2026 06:05:44 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Department Added",
+        "Details": "New department created: Executive Management",
+        "Timestamp": "10-12-2026 06:13:23 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 06:25:42 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Employee Photo Updated",
+        "Details": "Photograph uploaded for Anuska Kundu (EMP101)",
+        "Timestamp": "10-12-2026 06:29:49 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Employee Added",
+        "Details": "Added employee: Anuska Kundu (EMP101)",
+        "Timestamp": "10-12-2026 06:29:49 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Employee Photo Updated",
+        "Details": "Photograph uploaded for Anuska Kundu (EMP102)",
+        "Timestamp": "10-12-2026 06:30:01 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Employee Added",
+        "Details": "Added employee: Anuska Kundu (EMP102)",
+        "Timestamp": "10-12-2026 06:30:01 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Employee Deleted",
+        "Details": "Deleted employee: Anuska Kundu (EMP102)",
+        "Timestamp": "10-12-2026 06:30:24 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Salary Updated",
+        "Details": "Updated salary for Anuska Kundu (EMP101) - 2027-01",
+        "Timestamp": "10-12-2026 06:35:45 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 06:38:52 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 06:52:36 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 06:55:37 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 07:05:45 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 07:25:03 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Employee Photo Updated",
+        "Details": "Photograph uploaded for Ankan Kundu (EMP102)",
+        "Timestamp": "10-12-2026 07:40:05 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Employee Added",
+        "Details": "Added employee: Ankan Kundu (EMP102)",
+        "Timestamp": "10-12-2026 07:40:05 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Salary Updated",
+        "Details": "Updated salary for Ankan Kundu (EMP102) - 2027-01",
+        "Timestamp": "10-12-2026 07:42:12 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Admin Account Created",
+        "Details": "Created administrator account: Ankan Kundu",
+        "Timestamp": "10-12-2026 07:47:32 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Admin Account Deleted",
+        "Details": "Deleted administrator: Ankan Kundu",
+        "Timestamp": "10-12-2026 07:48:22 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "User Account Created",
+        "Details": "Created Admin account: Ankan Kundu",
+        "Timestamp": "10-12-2026 07:48:59 PM"
+    },
+    {
+        "Username": "Ankan Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "10-12-2026 07:54:24 PM"
+    },
+    {
+        "Username": "Ankan Kundu",
+        "Action": "Admin Account Linked",
+        "Details": "Linked Anuska Kundu with EMP101",
+        "Timestamp": "10-12-2026 07:55:55 PM"
+    },
+    {
+        "Username": "Ankan Kundu",
+        "Action": "Admin Account Linked",
+        "Details": "Linked Ankan Kundu with EMP102",
+        "Timestamp": "10-12-2026 07:56:08 PM"
+    }
+]

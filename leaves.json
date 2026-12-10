@@ -1,0 +1,13 @@
+[
+    {
+        "Employee ID": "EMP101",
+        "Employee Name": "Ram",
+        "Department": "HR",
+        "Leave Type": "Casual Leave",
+        "From Date": "2026-11-22",
+        "To Date": "2026-11-22",
+        "Reason": "helloo",
+        "Status": "Approved",
+        "Applied On": "2026-11-22"
+    }
+]

@@ -1,0 +1,26 @@
+{
+    "EMP101": {
+        "2027-01": {
+            "Basic Salary": 55000.0,
+            "HRA": 15000.0,
+            "Medical Allowance": 15000.0,
+            "Travel Allowance": 10000.0,
+            "Other Allowance": 10000.0,
+            "Deductions": 5000.0,
+            "Gross Salary": 105000.0,
+            "Net Salary": 100000.0
+        }
+    },
+    "EMP102": {
+        "2027-01": {
+            "Basic Salary": 40000.0,
+            "HRA": 16000.0,
+            "Medical Allowance": 12000.0,
+            "Travel Allowance": 12000.0,
+            "Other Allowance": 7000.0,
+            "Deductions": 2000.0,
+            "Gross Salary": 87000.0,
+            "Net Salary": 85000.0
+        }
+    }
+}

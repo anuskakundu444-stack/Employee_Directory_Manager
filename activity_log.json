@@ -700,5 +700,83 @@
         "Action": "Login",
         "Details": "Administrator logged in",
         "Timestamp": "10-12-2026 11:45:20 PM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Failed Login Attempt",
+        "Details": "Failed login attempt 1 of 5",
+        "Timestamp": "11-12-2026 12:12:06 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "11-12-2026 12:12:17 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "11-12-2026 12:22:30 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "11-12-2026 12:31:20 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "11-12-2026 12:34:15 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Admin Account Deleted",
+        "Details": "Deleted administrator: Ankan Kundu",
+        "Timestamp": "11-12-2026 12:37:05 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "User Account Created",
+        "Details": "Created Manager account: Ankan Kundu",
+        "Timestamp": "11-12-2026 12:37:49 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "User Account Linked",
+        "Details": "Linked Ankan Kundu with EMP102",
+        "Timestamp": "11-12-2026 12:37:59 AM"
+    },
+    {
+        "Username": "Anuska Kundu",
+        "Action": "Logout",
+        "Details": "Administrator logged out",
+        "Timestamp": "11-12-2026 12:38:22 AM"
+    },
+    {
+        "Username": "Ankan Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "11-12-2026 12:38:51 AM"
+    },
+    {
+        "Username": "Ankan Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "11-12-2026 12:45:23 AM"
+    },
+    {
+        "Username": "Ankan Kundu",
+        "Action": "Login",
+        "Details": "Administrator logged in",
+        "Timestamp": "11-12-2026 12:48:28 AM"
+    },
+    {
+        "Username": "Ankan Kundu",
+        "Action": "Logout",
+        "Details": "Administrator logged out",
+        "Timestamp": "11-12-2026 12:49:05 AM"
     }
 ]

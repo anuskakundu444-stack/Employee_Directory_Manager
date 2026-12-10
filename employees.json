@@ -46,7 +46,7 @@
     "EMP102": {
         "Name": "Ankan Kundu",
         "Photo": "D:\\Employee_Directory_Manager\\employee_photos\\EMP102.jpg",
-        "Department": "HR",
+        "Department": "Tech",
         "Gender": "Male",
         "Salary": 85000.0,
         "Dates": [
@@ -64,15 +64,15 @@
             "PIN Code": "712601"
         },
         "Professional": {
-            "Job Title": "Senior Manager",
+            "Job Title": "Senior Analyst",
             "Employment Status": "Active"
         },
         "Education": {
-            "Qualification": "MBA",
-            "Institution": "IIM Bombay"
+            "Qualification": "M. Tech",
+            "Institution": "IIT Bombay"
         },
         "Skills": {
-            "Technical": "Excel, Word, Office",
+            "Technical": "Excel, Word, Office, Python, Java, C++",
             "Professional": "Communication, Teamwork, Connectivity"
         },
         "Emergency Contact": {

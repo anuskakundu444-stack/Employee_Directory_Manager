@@ -127,6 +127,11 @@ ROLE_PERMISSIONS = {
 
     "HR": [
         "🏠 Dashboard",
+        "👤 My Profile",
+        "📅 My Attendance",
+        "📝 My Leave",
+        "💰 My Salary",
+        "📁 My Documents",
         "➕ Add Employee",
         "📋 Employee Directory",
         "🔍 Search Employee",
@@ -147,6 +152,11 @@ ROLE_PERMISSIONS = {
 
     "Manager": [
         "🏠 Dashboard",
+        "👤 My Profile",
+        "📅 My Attendance",
+        "📝 My Leave",
+        "💰 My Salary",
+        "📁 My Documents",
         "📋 Employee Directory",
         "🔍 Search Employee",
         "🪪 Employee ID Cards",
@@ -158,7 +168,12 @@ ROLE_PERMISSIONS = {
     ],
 
     "Employee": [
-        "🏠 Dashboard"
+        "🏠 Dashboard",
+        "👤 My Profile",
+        "📅 My Attendance",
+        "📝 My Leave",
+        "💰 My Salary",
+        "📁 My Documents"
     ]
 
 }
@@ -1402,7 +1417,7 @@ if st.session_state.logged_in:
         )
 
         st.rerun()
-        
+
 if not st.session_state.logged_in:
 
     st.markdown(
@@ -1694,6 +1709,7 @@ for key, value in navigation_defaults.items():
 
 user_role = st.session_state.get("user_role", "Admin")
 
+
 ROLE_PERMISSIONS = {
 
     "Admin": {
@@ -1702,6 +1718,12 @@ ROLE_PERMISSIONS = {
 
     "HR": {
         "🏠 Dashboard",
+        "👤 My Profile",
+        "📅 My Attendance",
+        "📝 My Leave",
+        "💰 My Salary",
+        "📁 My Documents",
+
         "➕ Add Employee",
         "📋 Employee Directory",
         "🔍 Search Employee",
@@ -1720,6 +1742,12 @@ ROLE_PERMISSIONS = {
 
     "Manager": {
         "🏠 Dashboard",
+        "👤 My Profile",
+        "📅 My Attendance",
+        "📝 My Leave",
+        "💰 My Salary",
+        "📁 My Documents",
+
         "📋 Employee Directory",
         "🔍 Search Employee",
         "🪪 Employee ID Cards",
@@ -1729,7 +1757,11 @@ ROLE_PERMISSIONS = {
 
     "Employee": {
         "🏠 Dashboard",
-        "👤 My Profile"
+        "👤 My Profile",
+        "📅 My Attendance",
+        "📝 My Leave",
+        "💰 My Salary",
+        "📁 My Documents"
     }
 }
 
@@ -1768,14 +1800,19 @@ with st.sidebar.expander("👤 Employee Self-Service", expanded=True):
 
     st.radio(
         "Employee Self-Service",
-        get_allowed_navigation(["👤 My Profile"]),
+        get_allowed_navigation([
+            "👤 My Profile",
+            "📅 My Attendance",
+            "📝 My Leave",
+            "💰 My Salary",
+            "📁 My Documents"
+        ]),
         key="nav_employee_self_service",
         index=None,
         on_change=update_navigation,
         args=("nav_employee_self_service",),
         label_visibility="collapsed"
     )
-
 
 # 2. Employee Management
 
@@ -2549,6 +2586,552 @@ elif menu == "👤 My Profile":
             )
         else:
             st.info("No employee photograph uploaded.")
+
+        st.divider()
+
+# ==========================================
+# MY ATTENDANCE
+# ==========================================
+
+elif menu == "📅 My Attendance":
+
+    import calendar
+
+    st.markdown(
+        '<div class="main-title">📅 My Attendance</div>',
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
+        '<div class="subtitle">'
+        'View your personal attendance records and monthly summary.'
+        '</div>',
+        unsafe_allow_html=True
+    )
+
+    employee_id = st.session_state.get("employee_id")
+
+    if not employee_id or employee_id not in employee_directory:
+
+        st.error(
+            "Your account is not linked to a valid employee record."
+        )
+
+    else:
+
+        employee = employee_directory[employee_id]
+
+        st.subheader(
+            f"Welcome, {employee.get('Name', 'Employee')}!"
+        )
+
+        st.caption(f"Employee ID: {employee_id}")
+
+        st.divider()
+
+        # SELECT MONTH
+
+        selected_month = st.date_input(
+            "Select Month",
+            value=datetime.today().date(),
+            key="my_attendance_month"
+        )
+
+        year = selected_month.year
+        month = selected_month.month
+
+        st.subheader(
+            f"📅 Attendance Calendar - {selected_month.strftime('%B %Y')}"
+        )
+
+        # ATTENDANCE LEGEND
+
+        legend1, legend2, legend3, legend4 = st.columns(4)
+
+        legend1.markdown("🟢 **Present**")
+        legend2.markdown("🔴 **Absent**")
+        legend3.markdown("🟡 **On Leave**")
+        legend4.markdown("⚪ **Not Marked**")
+
+        st.divider()
+
+        # CALENDAR HEADINGS
+
+        weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+
+        header_columns = st.columns(7)
+
+        for index, weekday in enumerate(weekdays):
+            header_columns[index].markdown(
+                f"**{weekday}**"
+            )
+
+        # GENERATE MONTH CALENDAR
+
+        month_calendar = calendar.monthcalendar(year, month)
+
+        present_days = 0
+        absent_days = 0
+        leave_days = 0
+        recorded_days = 0
+
+        for week in month_calendar:
+
+            day_columns = st.columns(7)
+
+            for index, day in enumerate(week):
+
+                with day_columns[index]:
+
+                    if day == 0:
+                        st.write(" ")
+                        continue
+
+                    current_date = datetime(
+                        year, month, day
+                    ).date()
+
+                    date_key = current_date.strftime("%Y-%m-%d")
+
+                    day_status = attendance_records.get(
+                        date_key, {}
+                    ).get(employee_id)
+
+                    if day_status == "Present":
+                        symbol = "🟢"
+                        present_days += 1
+                        recorded_days += 1
+
+                    elif day_status == "Absent":
+                        symbol = "🔴"
+                        absent_days += 1
+                        recorded_days += 1
+
+                    elif day_status == "On Leave":
+                        symbol = "🟡"
+                        leave_days += 1
+                        recorded_days += 1
+
+                    else:
+                        symbol = "⚪"
+
+                    st.markdown(
+                        f"**{day}**  \n{symbol}"
+                    )
+
+        st.divider()
+
+        # MONTHLY ATTENDANCE SUMMARY
+
+        st.subheader("📊 My Monthly Summary")
+
+        col1, col2, col3, col4 = st.columns(4)
+
+        col1.metric("Present", present_days)
+        col2.metric("Absent", absent_days)
+        col3.metric("On Leave", leave_days)
+        col4.metric("Recorded Days", recorded_days)
+
+        working_days_recorded = present_days + absent_days
+
+        attendance_percentage = (
+            (present_days / working_days_recorded) * 100
+            if working_days_recorded > 0 else 0
+        )
+
+        st.metric(
+            "Attendance Percentage",
+            f"{attendance_percentage:.2f}%"
+        )
+
+        if recorded_days == 0:
+            st.info(
+                "No attendance records are available for this month."
+            )
+
+elif menu == "📝 My Leave":
+
+    st.markdown(
+        '<div class="main-title">📝 My Leave</div>',
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
+        '<div class="subtitle">Apply for leave and track your applications.</div>',
+        unsafe_allow_html=True
+    )
+
+    employee_id = st.session_state.get("employee_id")
+
+    if not employee_id or employee_id not in employee_directory:
+        st.error("Your account is not linked to a valid employee record.")
+
+    else:
+        employee = employee_directory[employee_id]
+
+        my_leaves = [
+            leave for leave in leave_records
+            if leave.get("Employee ID") == employee_id
+        ]
+
+        pending = sum(
+            1 for leave in my_leaves
+            if leave.get("Status", "Pending") == "Pending"
+        )
+
+        approved = sum(
+            1 for leave in my_leaves
+            if leave.get("Status") == "Approved"
+        )
+
+        rejected = sum(
+            1 for leave in my_leaves
+            if leave.get("Status") == "Rejected"
+        )
+
+        c1, c2, c3 = st.columns(3)
+        c1.metric("Pending", pending)
+        c2.metric("Approved", approved)
+        c3.metric("Rejected", rejected)
+
+        st.divider()
+        st.subheader("➕ Apply for Leave")
+
+        with st.form("my_leave_application_form"):
+
+            leave_type = st.selectbox(
+                "Leave Type",
+                [
+                    "Casual Leave",
+                    "Sick Leave",
+                    "Earned Leave",
+                    "Emergency Leave",
+                    "Other"
+                ],
+                key="my_leave_type"
+            )
+
+            col1, col2 = st.columns(2)
+
+            with col1:
+                start_date = st.date_input(
+                    "From Date",
+                    value=date.today(),
+                    key="my_leave_start"
+                )
+
+            with col2:
+                end_date = st.date_input(
+                    "To Date",
+                    value=date.today(),
+                    key="my_leave_end"
+                )
+
+            reason = st.text_area(
+                "Reason for Leave",
+                key="my_leave_reason"
+            )
+
+            submit_leave = st.form_submit_button(
+                "Submit Leave Application",
+                use_container_width=True
+            )
+
+            if submit_leave:
+
+                if end_date < start_date:
+                    st.error("End date cannot be earlier than start date.")
+
+                elif not reason.strip():
+                    st.error("Please enter a reason for leave.")
+
+                else:
+                    overlapping = False
+
+                    for leave in my_leaves:
+
+                        if leave.get("Status", "Pending") in [
+                            "Pending", "Approved"
+                        ]:
+
+                            existing_start = datetime.strptime(
+                                leave["From Date"], "%Y-%m-%d"
+                            ).date()
+
+                            existing_end = datetime.strptime(
+                                leave["To Date"], "%Y-%m-%d"
+                            ).date()
+
+                            if (
+                                start_date <= existing_end
+                                and end_date >= existing_start
+                            ):
+                                overlapping = True
+                                break
+
+                    if overlapping:
+                        st.error(
+                            "You already have a pending or approved "
+                            "application for overlapping dates."
+                        )
+
+                    else:
+                        leave_application = {
+                            "Employee ID": employee_id,
+                            "Employee Name": employee.get("Name", "Unknown"),
+                            "Department": employee.get(
+                                "Department", "Not specified"
+                            ),
+                            "Leave Type": leave_type,
+                            "From Date": str(start_date),
+                            "To Date": str(end_date),
+                            "Reason": reason.strip(),
+                            "Status": "Pending",
+                            "Applied On": datetime.now().strftime(
+                                "%d-%m-%Y %I:%M %p"
+                            )
+                        }
+
+                        leave_records.append(leave_application)
+                        st.session_state.leave_records = leave_records
+                        save_leaves()
+
+                        st.success("Leave application submitted!")
+                        st.rerun()
+
+        st.divider()
+        st.subheader("📋 My Leave History")
+
+        if my_leaves:
+
+            for index, leave in enumerate(
+                reversed(my_leaves)
+            ):
+
+                status = leave.get("Status", "Pending")
+
+                with st.expander(
+                    f"{leave.get('Leave Type', 'Leave')} — {status}"
+                ):
+
+                    st.write(
+                        f"**Period:** {leave.get('From Date', '')} "
+                        f"to {leave.get('To Date', '')}"
+                    )
+
+                    st.write(
+                        f"**Reason:** {leave.get('Reason', '')}"
+                    )
+
+                    st.write(
+                        f"**Applied On:** {leave.get('Applied On', '')}"
+                    )
+
+                    st.write(f"**Status:** {status}")
+
+        else:
+            st.info("You have not submitted any leave applications yet.")
+
+elif menu == "💰 My Salary":
+
+    st.markdown(
+        '<div class="main-title">💰 My Salary</div>',
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
+        '<div class="subtitle">View your monthly salary details.</div>',
+        unsafe_allow_html=True
+    )
+
+    employee_id = st.session_state.get("employee_id")
+
+    if not employee_id or employee_id not in employee_directory:
+        st.error("Your account is not linked to a valid employee record.")
+
+    else:
+        employee = employee_directory[employee_id]
+
+        st.subheader(employee.get("Name", "Employee"))
+        st.caption(f"Employee ID: {employee_id}")
+
+        my_salary_records = salary_records.get(employee_id, {})
+
+        if my_salary_records:
+
+            sorted_records = sorted(
+                my_salary_records.items(),
+                reverse=True
+            )
+
+            latest_month, latest_details = sorted_records[0]
+
+            st.subheader("📊 Latest Salary Overview")
+
+            col1, col2, col3 = st.columns(3)
+
+            col1.metric(
+                "Basic Salary",
+                f"₹{latest_details.get('Basic Salary', 0):,.2f}"
+            )
+
+            col2.metric(
+                "Gross Salary",
+                f"₹{latest_details.get('Gross Salary', 0):,.2f}"
+            )
+
+            col3.metric(
+                "Net Salary",
+                f"₹{latest_details.get('Net Salary', 0):,.2f}"
+            )
+
+            st.caption(f"Latest salary month: {latest_month}")
+
+            st.divider()
+            st.subheader("📋 Monthly Salary History")
+
+            salary_table = []
+
+            for month, details in sorted_records:
+
+                salary_table.append({
+                    "Month": month,
+                    "Basic Salary": f"₹{details.get('Basic Salary', 0):,.2f}",
+                    "HRA": f"₹{details.get('HRA', 0):,.2f}",
+                    "Medical Allowance": f"₹{details.get('Medical Allowance', 0):,.2f}",
+                    "Travel Allowance": f"₹{details.get('Travel Allowance', 0):,.2f}",
+                    "Other Allowance": f"₹{details.get('Other Allowance', 0):,.2f}",
+                    "Deductions": f"₹{details.get('Deductions', 0):,.2f}",
+                    "Gross Salary": f"₹{details.get('Gross Salary', 0):,.2f}",
+                    "Net Salary": f"₹{details.get('Net Salary', 0):,.2f}"
+                })
+
+            st.dataframe(
+                salary_table,
+                use_container_width=True,
+                hide_index=True
+            )
+
+        else:
+            st.info("No monthly salary records are available yet.")
+
+elif menu == "📁 My Documents":
+
+    import uuid
+
+    st.markdown(
+        '<div class="main-title">📁 My Documents</div>',
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
+        '<div class="subtitle">Upload, view and download your personal documents.</div>',
+        unsafe_allow_html=True
+    )
+
+    employee_id = st.session_state.get("employee_id")
+
+    if not employee_id or employee_id not in employee_directory:
+        st.error("Your account is not linked to a valid employee record.")
+
+    else:
+        employee = employee_directory[employee_id]
+
+        st.subheader(employee.get("Name", "Employee"))
+        st.caption(f"Employee ID: {employee_id}")
+
+        safe_employee_id = "".join(
+            char for char in str(employee_id)
+            if char.isalnum() or char in ("-", "_")
+        )
+
+        document_folder = (
+            Path("employee_documents") / safe_employee_id
+        )
+
+        document_folder.mkdir(
+            parents=True,
+            exist_ok=True
+        )
+
+        st.divider()
+        st.subheader("📤 Upload Documents")
+
+        uploaded_files = st.file_uploader(
+            "Choose your documents",
+            type=[
+                "pdf", "png", "jpg", "jpeg",
+                "doc", "docx", "xls", "xlsx", "txt"
+            ],
+            accept_multiple_files=True,
+            key="my_document_uploader"
+        )
+
+        if st.button(
+            "Upload Selected Documents",
+            use_container_width=True
+        ):
+
+            if uploaded_files:
+
+                for uploaded_file in uploaded_files:
+
+                    original_name = Path(
+                        uploaded_file.name
+                    ).name
+
+                    saved_name = (
+                        f"{uuid.uuid4().hex}__{original_name}"
+                    )
+
+                    file_path = document_folder / saved_name
+
+                    file_path.write_bytes(
+                        uploaded_file.getvalue()
+                    )
+
+                st.success("Your documents have been uploaded!")
+                st.rerun()
+
+            else:
+                st.warning("Please select at least one document.")
+
+        st.divider()
+        st.subheader("📂 My Uploaded Documents")
+
+        saved_documents = sorted(
+            document_folder.iterdir()
+        )
+
+        saved_documents = [
+            file for file in saved_documents
+            if file.is_file()
+        ]
+
+        if saved_documents:
+
+            for document in saved_documents:
+
+                original_name = document.name.split(
+                    "__", 1
+                )[-1]
+
+                col1, col2 = st.columns([3, 1])
+
+                with col1:
+                    st.write(f"📄 {original_name}")
+
+                with col2:
+                    st.download_button(
+                        "⬇️ Download",
+                        data=document.read_bytes(),
+                        file_name=original_name,
+                        key=f"download_{document.name}",
+                        use_container_width=True
+                    )
+
+        else:
+            st.info("You have not uploaded any documents yet.")
 
 # ==========================================
 # ADD EMPLOYEE

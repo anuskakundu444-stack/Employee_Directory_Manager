@@ -508,7 +508,7 @@ def log_activity(username, action, details=""):
     })
 
     save_activity_log(activity_log)
-LOGO_PATH = BASE_DIR / "orgsync.png"
+LOGO_PATH = BASE_DIR / "OrgSync.png"
 
 # ==========================================
 # ORGSYNC - EMPLOYEE MANAGEMENT SYSTEM
